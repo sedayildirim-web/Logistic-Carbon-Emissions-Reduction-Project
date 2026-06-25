@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lean Logistics & CO2 Dashboard</title>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Bütün sayfadaki yazı tipini JetBrains Mono yapıyoruz */
+    body {
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+
+<body class="bg-[#121212] text-white min-h-screen p-4 md:p-8 flex items-center justify-center">
+
+  <main class="w-full max-w-[1024px] bg-[#1a1a1a] border border-zinc-800 rounded-xl p-6 shadow-2xl">
+    
+    <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-zinc-800 pb-4 mb-6">
+      <h1 class="text-lg md:text-xl font-bold tracking-wide uppercase text-zinc-100">
+        LEAN LOGISTICS & CO2 DASHBOARD
+      </h1>
+      <span class="text-xs text-zinc-400 mt-1 sm:mt-0" aria-hidden="true">- Continuous Improvement Panel</span>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      
+      <section class="border-2 border-emerald-500/30 bg-[#151515] p-5 rounded-lg" aria-labelledby="form-title">
+        <h2 id="form-title" class="text-sm font-medium mb-4 flex items-center gap-2 text-zinc-300">
+          <span>📊</span> Veri Giriş Formu
+        </h2>
+        
+        <form class="space-y-4" onsubmit="event.preventDefault();">
+          
+          <div>
+            <label for="baslangic" class="block text-xs text-zinc-400 mb-1">Başlangıç Şehri:</label>
+            <select id="baslangic" class="w-full bg-[#222] border border-zinc-700 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500">
+  <option value="bursa">Bursa</option>
+  <option value="istanbul">İstanbul</option>
+  <option value="ankara">Ankara</option>
+</select>
+          </div>
+
+          <div>
+            <label for="varis" class="block text-xs text-zinc-400 mb-1">Varış Şehri:</label>
+            <select id="varis" class="w-full bg-[#222] border border-zinc-700 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500">
+  <option value="istanbul">İstanbul</option>
+  <option value="bursa">Bursa</option>
+  <option value="ankara">Ankara</option>
+</select>
+          </div>
+
+          <div>
+            <label for="yuk" class="block text-xs text-zinc-400 mb-1">Yük Miktarı (Ton):</label>
+            <input type="number" id="yuk" value="12" class="w-full bg-[#222] border border-zinc-700 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500">
+          </div>
+
+          <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-bold py-2.5 px-4 rounded transition-colors text-sm uppercase tracking-wider mt-2 focus:ring-2 focus:ring-offset-2 focus:ring-emerald-400 focus:outline-none">
+            ROTAYI HESAPLA
+          </button>
+        </form>
+      </section>
+
+      <section class="border-2 border-emerald-500/30 bg-[#151515] p-5 rounded-lg" aria-labelledby="actions-title">
+        
+        <div class="flex items-start gap-2 mb-4">
+          <input type="checkbox" id="yalin-aktif" checked class="mt-1 accent-emerald-500">
+          <label id="actions-title" for="yalin-aktif" class="text-sm font-medium text-zinc-300 cursor-pointer select-none">
+            Yalın İyileştirme Aksiyonları
+          </label>
+        </div>
+
+        <fieldset class="space-y-3 pl-6">
+          <legend class="sr-only">İyileştirme Seçenekleri</legend>
+          
+          <label class="flex items-center gap-3 text-sm text-zinc-400 cursor-pointer hover:text-white transition-colors">
+            <input type="checkbox" class="accent-emerald-500 rounded">
+            <span>Grupaj (%5)</span>
+          </label>
+
+          <label class="flex items-center gap-3 text-sm text-zinc-400 cursor-pointer hover:text-white transition-colors">
+            <input type="checkbox" class="accent-emerald-500 rounded">
+            <span>Backhaul (%10)</span>
+          </label>
+
+          <label class="flex items-center gap-3 text-sm text-zinc-400 cursor-pointer hover:text-white transition-colors">
+            <input type="checkbox" class="accent-emerald-500 rounded">
+            <span>Eco-Driving (%5)</span>
+          </label>
+        </fieldset>
+      </section>
+
+    </div>
+
+    <section aria-labelledby="metrics-title">
+      <h2 id="metrics-title" class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-4 flex items-center gap-2">
+        📊 OPERASYONEL METRİKLER VE KAIZEN RAPORU
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        
+        <div class="border-2 border-blue-500/40 bg-[#151515] p-4 rounded-lg flex flex-col justify-between min-h-[120px]">
+          <h3 class="text-xs font-medium text-zinc-400 flex items-center gap-2">
+            🌏 Mesafe & Süre
+          </h3>
+          <div class="my-2">
+            <p class="text-lg font-bold text-blue-400">240 km</p>
+            <p class="text-sm text-zinc-300">3.5 Saat</p>
+          </div>
+        </div>
+
+        <div class="border-2 border-red-500/40 bg-[#151515] p-4 rounded-lg flex flex-col justify-between min-h-[120px]">
+          <h3 class="text-xs font-medium text-zinc-400 flex items-center gap-2">
+            ⚠️ Mevcut Durum
+          </h3>
+          <div class="my-2">
+            <p class="text-lg font-bold text-red-400">180 kg CO2</p>
+          </div>
+        </div>
+
+        <div class="border-2 border-emerald-500/40 bg-[#151515] p-4 rounded-lg flex flex-col justify-between min-h-[120px]">
+          <h3 class="text-xs font-medium text-zinc-400 flex items-center gap-2">
+            🌱 Kaizen Kazancı
+          </h3>
+          <div class="my-2">
+            <p class="text-sm text-emerald-400 font-bold">%15 Verimlilik</p>
+            <p class="text-sm text-emerald-400 font-bold">27 kg CO2 Tasarruf</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -16,7 +16,6 @@ const varisSecim = document.getElementById('varis');
 const yukGirdisi = document.getElementById('yuk');
 const hesaplaButon = document.querySelector('button[type="submit"]');
 
-const yalinAktif = document.getElementById('yalin-aktif');
 const secenekler = document.querySelectorAll('fieldset input[type="checkbox"]');
 
 // Sonuçların yazdırılacağı kartların içindeki yazı alanları (DOM Elementleri)
@@ -130,7 +129,7 @@ async function gercekMesafeFetchEt(kalkis, varis) {
 // ADIM 3: ROTAYI HESAPLA BUTONU TETİKLEYİCİSİ 
 // =========================================================================
 hesaplaButon.addEventListener('click', async function(event) {
-  event.preventDefault(); // Formun sayfayı yenileme davranışını engelle
+  event.preventDefault(); // HTML butonlar doğası gereği tıklanınca sayfayı yeniliyor.bunu engelledik.
 
   const kalkis = baslangicSecim.value;
   const varis = varisSecim.value;
@@ -176,11 +175,16 @@ function kaizenHesapla() {
   let toplamVerimlilikYuzdesi = 0;
 
   // Eğer ana yalın iyileştirme checkbox'ı aktif ise seçilen alt kutuların oranlarını topla
-  if (yalinAktif && yalinAktif.checked) {
+
     if (secenekler[0] && secenekler[0].checked) toplamVerimlilikYuzdesi += 5; // Grupaj
     if (secenekler[1] && secenekler[1].checked) toplamVerimlilikYuzdesi += 10; // Backhaul
     if (secenekler[2] && secenekler[2].checked) toplamVerimlilikYuzdesi += 5; // Eco-Driving
-  }
+
+  // NOT: Burada bu yazım şeklini tercih etmemizin sebebi var "&&" ile yapılan iki aşamalı kontrol (Short-Circuit), tarayıcının 
+ // yüklenme hızından kaynaklı milisaniyelik gecikme sadece "secenekler[0].checked" çalışmasını engelleyebilir kod patlar. 
+ // Ayrıca ortak çalışılan büyük projelerde, başka bir yazılımcı HTML tasarımını değiştirip 
+ // bu kutuları silse bile kodun "null" hatası verip tamamen çökmesini engeller .
+ // O yüzden önce orada o öğe var mı bakıyorz sonra işaretlenmiş mi diye bakıyoruz(Defensive Programming).
 
   // API'den gelen dinamik ve güncel CO2 değeri üzerinden kazanılan tasarrufu buluyoruz
   const tasarrufEdilenCO2 = Math.round((aktifMevcutCO2 * toplamVerimlilikYuzdesi) / 100);
@@ -191,7 +195,7 @@ function kaizenHesapla() {
 }
 
 // Checkbox'lara tıklandığında veya tık kaldırıldığında butona basmayı beklemeden anlık tetikle
-yalinAktif.addEventListener('change', kaizenHesapla);
+
 secenekler.forEach(function(checkbox) {
   checkbox.addEventListener('change', kaizenHesapla);
 });
